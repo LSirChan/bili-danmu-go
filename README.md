@@ -12,6 +12,18 @@
 - 「导入授权记录」接受首行为 `cid,dmid,uid` 的 UTF-8 CSV。校验逐条进行，按分 P 的 CID、弹幕 ID 和发送者标识匹配。导入结果的可信度取决于 CSV 的来源。
 - 下载入口与弹幕检索入口并列。可用画质和下载结果受 B 站接口、账号权限及视频状态影响。
 
+## 手动获取 SESSDATA（Edge / Chrome）
+
+需要使用 B 站登录态时，也可以从自己的浏览器复制 SESSDATA，直接填入安卓 App。
+
+1. 在电脑的 Edge 或 Chrome 打开 [B 站首页](https://www.bilibili.com/) 并登录自己的账号。
+2. 按 **F12** 或 **Ctrl + Shift + I** 打开开发者工具。切到 **应用程序（Application）**。如果看不到该标签，在顶部点 **»** 展开更多标签。
+3. 在左侧 **存储（Storage） → Cookie（Cookies）** 下，选择 **https://www.bilibili.com**。在右侧表格中找到名称（Name）为 **SESSDATA** 的一行。
+4. 复制该行 **值（Value）** 列的完整内容，保持原样。只复制值，不加 `SESSDATA=` 前缀或引号。
+5. 在手机打开 **弹幕随查 → 设置**，粘贴到 **SESSDATA** 输入框并保存。
+
+如果列表中找不到 SESSDATA，先确认当前浏览器已登录，再刷新 B 站页面。SESSDATA 是登录凭据，请仅用于自己的账号，避免发到聊天、截图、网盘或 GitHub。
+
 ## Windows 会话助手
 
 1. 启动助手，点击「注册浏览器连接」。
