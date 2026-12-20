@@ -10,17 +10,17 @@
 python android/build.py
 ~~~
 
-未签名 APK 输出到 `build/android/BiliDM-1.6-unsigned.apk`。构建直接使用仓库中的源码和资源。Android 最低支持 API 21，目标 API 为 34。
+未签名 APK 输出到 `build/android/BiliDanmuGo-1.6-unsigned.apk`。构建直接使用仓库中的源码和资源。Android 最低支持 API 21，目标 API 为 34。
 
 使用 Android SDK Build-Tools 的 `zipalign` 和 `apksigner` 对齐、签名和校验。Windows 可使用对应的 `zipalign.exe` 和 `apksigner.bat`。
 
 ~~~sh
-zipalign -p -f 4 build/android/BiliDM-1.6-unsigned.apk build/android/BiliDM-1.6-aligned.apk
-apksigner sign --ks /path/to/your-release.jks --out build/android/BiliDM-1.6.apk build/android/BiliDM-1.6-aligned.apk
-apksigner verify --verbose build/android/BiliDM-1.6.apk
+zipalign -p -f 4 build/android/BiliDanmuGo-1.6-unsigned.apk build/android/BiliDanmuGo-1.6-aligned.apk
+apksigner sign --ks /path/to/your-release.jks --out build/android/BiliDanmuGo-1.6.apk build/android/BiliDanmuGo-1.6-aligned.apk
+apksigner verify --verbose build/android/BiliDanmuGo-1.6.apk
 ~~~
 
-覆盖安装需要同一应用包名、兼容的版本号和相同签名。自己生成的签名适用于独立安装。原安装包的签名私钥由维护者单独保管。
+当前应用包名为 `com.bilidanmugo.keyword`。更早的安装包使用旧包名，可和本版并存，设置需重新填写。后续覆盖安装需要同一应用包名、兼容的版本号和相同签名。发布签名私钥由维护者单独保管。
 
 ## Windows 助手
 
@@ -36,4 +36,4 @@ apksigner verify --verbose build/android/BiliDM-1.6.apk
 node windows/test_popup.cjs
 ~~~
 
-从源码重新构建或移动助手目录后，在新位置运行 EXE 并点击「注册浏览器连接」，以更新 Edge 和 Chrome 使用的本机程序路径。
+从源码重新构建或移动助手目录后，在新位置运行 EXE 并点击「注册浏览器连接」，以更新 Edge 和 Chrome 使用的本机程序路径。如果使用的是此前安装的解压版扩展，请到扩展管理页加载新版 `extension` 目录。
