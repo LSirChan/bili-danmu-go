@@ -10,14 +10,14 @@
 python android/build.py
 ~~~
 
-未签名 APK 输出到 `build/android/BiliDanmuGo-1.6-unsigned.apk`。构建直接使用仓库中的源码和资源。Android 最低支持 API 21，目标 API 为 34。
+未签名 APK 输出到 `build/android/BiliDanmuGo-1.7.0-unsigned.apk`。构建直接使用仓库中的源码和资源。Android 最低支持 API 21，目标 API 为 34。
 
 使用 Android SDK Build-Tools 的 `zipalign` 和 `apksigner` 对齐、签名和校验。Windows 可使用对应的 `zipalign.exe` 和 `apksigner.bat`。
 
 ~~~sh
-zipalign -p -f 4 build/android/BiliDanmuGo-1.6-unsigned.apk build/android/BiliDanmuGo-1.6-aligned.apk
-apksigner sign --ks /path/to/your-release.jks --out build/android/BiliDanmuGo-1.6.apk build/android/BiliDanmuGo-1.6-aligned.apk
-apksigner verify --verbose build/android/BiliDanmuGo-1.6.apk
+zipalign -p -f 4 build/android/BiliDanmuGo-1.7.0-unsigned.apk build/android/BiliDanmuGo-1.7.0-aligned.apk
+apksigner sign --ks /path/to/your-release.jks --out build/android/BiliDanmuGo-1.7.0.apk build/android/BiliDanmuGo-1.7.0-aligned.apk
+apksigner verify --verbose build/android/BiliDanmuGo-1.7.0.apk
 ~~~
 
 当前应用包名为 `com.bilidanmugo.keyword`。更早的安装包使用旧包名，可和本版并存，设置需重新填写。后续覆盖安装需要同一应用包名、兼容的版本号和相同签名。发布签名私钥由维护者单独保管。
