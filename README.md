@@ -18,13 +18,19 @@
 
 1. 在电脑的 Edge 或 Chrome 打开 [B 站首页](https://www.bilibili.com/) 并登录自己的账号。
 2. 按 **F12** 或 **Ctrl + Shift + I** 打开开发者工具。切到 **应用程序（Application）**。如果看不到该标签，在顶部点 **»** 展开更多标签。
-3. 在左侧 **存储（Storage） → Cookie（Cookies）** 下，选择 **https://www.bilibili.com**。在右侧表格中找到名称（Name）为 **SESSDATA** 的一行。
+3. 在左侧 **存储（Storage） → Cookie（Cookies）** 下，选择 `https://www.bilibili.com`。在右侧表格中找到名称（Name）为 **SESSDATA** 的一行。
 4. 复制该行 **值（Value）** 列的完整内容，保持原样。只复制值，不加 `SESSDATA=` 前缀或引号。
 5. 在手机打开 **弹幕随查 → 设置**，粘贴到 **SESSDATA** 输入框并保存。
+
+![Edge 开发者工具中依次选择应用程序和 Cookie，在 B 站条目中找到 SESSDATA](sessdata-edge-guide.png)
+
+*Edge 操作示意。截图中的 Cookie 值已遮盖。*
 
 如果列表中找不到 SESSDATA，先确认当前浏览器已登录，再刷新 B 站页面。SESSDATA 是登录凭据，请仅用于自己的账号，避免发到聊天、截图、网盘或 GitHub。
 
 ## Windows 会话助手
+
+Windows 会话助手是**自动读取浏览器 SESSDATA 的可选方案**。点击 Edge 或 Chrome 扩展后，它会读取当前浏览器的 B 站 SESSDATA 并发送给本机助手，方便复制到安卓 App。**会手动复制 SESSDATA 的话，可以跳过助手和扩展。**
 
 1. 启动助手，点击「注册浏览器连接」。
 2. 在 Edge 打开 `edge://extensions`，启用开发人员模式，再加载助手旁的 `extension` 目录。Chrome 对应 `chrome://extensions`。
